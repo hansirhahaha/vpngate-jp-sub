@@ -560,8 +560,8 @@ def main():
         auto_names.append(gname)
         groups.append("""  - name: "%s"
     type: url-test
-    url: "https://1.1.1.1/cdn-cgi/trace"
-    expected-status: 200
+    url: "http://www.gstatic.com/generate_204"
+    expected-status: 204
     interval: 600
     tolerance: 80
     timeout: 15000
@@ -572,8 +572,8 @@ def main():
         members = auto_names + ([UR_PROXY_NAME] if ur_url else [])
         groups.append("""  - name: "自动切换"
     type: fallback
-    url: "https://1.1.1.1/cdn-cgi/trace"
-    expected-status: 200
+    url: "http://www.gstatic.com/generate_204"
+    expected-status: 204
     interval: 600
     lazy: true
     proxies:
@@ -590,8 +590,8 @@ def main():
         members = (["自动切换"] if auto_names else []) + [UR_PROXY_NAME]
         groups.append("""  - name: "自动切换总"
     type: fallback
-    url: "https://1.1.1.1/cdn-cgi/trace"
-    expected-status: 200
+    url: "http://www.gstatic.com/generate_204"
+    expected-status: 204
     interval: 600
     lazy: true
     proxies:
