@@ -563,6 +563,7 @@ def main():
     expected-status: 200
     interval: 180
     tolerance: 80
+    timeout: 15000
     lazy: false
     proxies:
 %s""" % (gname, group_list(names)))
