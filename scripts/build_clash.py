@@ -32,7 +32,8 @@ overwrite the previous output file. Output YAML and the cache JSON are written
 atomically (.tmp + os.replace). stdout carries only the JSON summary; all
 diagnostics go to stderr.
 """
-import argparse, base64, csv, hashlib, io, re, sys, json, os, time
+import argparse, base64, csv, hashlib, io, re, sys, json, os, time, socket
+from concurrent.futures import ThreadPoolExecutor
 import urllib.request, urllib.error, urllib.parse
 
 # HTTPS only, deliberately no plain-HTTP fallback: list contents are not
@@ -43,7 +44,7 @@ import urllib.request, urllib.error, urllib.parse
 # stays in place.
 API_URLS = ("https://www.vpngate.net/api/iphone/",)
 FETCH_TIMEOUT = 30          # seconds per attempt, for the online CSV fetch
-CAND_EXTRA = 6              # candidate net = TOP_N + CAND_EXTRA, so demotion has material to work with
+CAND_EXTRA = 25              # candidate net = TOP_N + CAND_EXTRA, so demotion has material to work with
 BATCH_MAX = 100             # ip-api /batch hard limit per request
 CACHE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ip_check_cache.json")
 CACHE_TTL = 6 * 3600
@@ -390,9 +391,36 @@ def build_country_pool(raw, country, top_n, min_main, tcp_only):
             return 3
         return 1 if v["proxy"] else 0
 
-    # Main pool: clean first, then proxy-only, then unknown -- each tier by Score.
+    # TCP connect probe: drop dead/slow-handshake nodes from contention.
+    # Latency is measured from wherever this runs (CI), so it is only a
+    # relative filter, not the end user's path latency. UDP nodes skip it.
+    def _probe(item):
+        try:
+            o = parse_ovpn(item[3]["OpenVPN_ConfigData_Base64"])
+            if o["proto"] != "tcp":
+                return None
+            t0 = time.monotonic()
+            with socket.create_connection((o["server"], o["port"]), timeout=3):
+                return (time.monotonic() - t0) * 1000
+        except Exception:
+            return -1
+    with ThreadPoolExecutor(max_workers=20) as ex:
+        lat = {id(x): v for x, v in zip(rows, ex.map(_probe, rows))}
+
+    def _quality(item):
+        score, speed, sess, _r = item
+        mbps = speed / 1e6
+        eff = mbps / (1 + sess / 40.0)          # advertised speed, load-discounted
+        ms = lat.get(id(item))
+        if ms and ms > 0:
+            eff /= (1 + ms / 250.0)             # slow handshake path discounted
+        return eff + score / 2e6                # Score as tiebreak-ish bonus
+
+    # Main pool: clean first, then proxy-only, then unknown -- each tier by
+    # speed/load/latency quality. Unreachable TCP nodes go last in their tier.
     # Hosting-flagged nodes are spares, only topping the pool up to MIN_MAIN.
-    ordered = sorted(rows, key=lambda x: (_tier(x), -x[0]))
+    ordered = sorted(rows, key=lambda x: (_tier(x), 1 if lat.get(id(x)) == -1 else 0,
+                                          -_quality(x)))
     main_pool = [x for x in ordered if _tier(x) < 3][:top_n]
     spares = []
     if len(main_pool) < min_main:
