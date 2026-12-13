@@ -433,6 +433,7 @@ def build_country_pool(raw, country, top_n, min_main, tcp_only):
         p.append("    port: %d" % o["port"])
         p.append("    proto: %s" % o["proto"])
         p.append("    udp: %s" % ("true" if o["proto"] == "udp" else "false"))
+        p.append("    handshake-timeout: 30")
         p.append('    username: "vpn"')
         p.append('    password: "vpn"')
         p.append("    cipher: %s" % o["cipher"])
@@ -561,10 +562,10 @@ def main():
     type: url-test
     url: "https://1.1.1.1/cdn-cgi/trace"
     expected-status: 200
-    interval: 180
+    interval: 600
     tolerance: 80
     timeout: 15000
-    lazy: false
+    lazy: true
     proxies:
 %s""" % (gname, group_list(names)))
     if not single and len(auto_names) > 1:
@@ -573,8 +574,8 @@ def main():
     type: fallback
     url: "https://1.1.1.1/cdn-cgi/trace"
     expected-status: 200
-    interval: 180
-    lazy: false
+    interval: 600
+    lazy: true
     proxies:
 %s
       - REJECT""" % group_list(members))
@@ -591,8 +592,8 @@ def main():
     type: fallback
     url: "https://1.1.1.1/cdn-cgi/trace"
     expected-status: 200
-    interval: 180
-    lazy: false
+    interval: 600
+    lazy: true
     proxies:
 %s
       - REJECT""" % group_list(members))
