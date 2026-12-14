@@ -661,8 +661,8 @@ dns:
   ipv6: false
   enhanced-mode: redir-host
   nameserver:
-    - https://8.8.8.8/dns-query#自动切换
-    - https://1.1.1.1/dns-query#自动切换
+    - https://8.8.8.8/dns-query
+    - https://1.1.1.1/dns-query
   nameserver-policy:
     "www.gstatic.com":
       - 223.5.5.5
