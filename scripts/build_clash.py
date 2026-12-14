@@ -395,13 +395,26 @@ def build_country_pool(raw, country, top_n, min_main, tcp_only):
     # Latency is measured from wherever this runs (CI), so it is only a
     # relative filter, not the end user's path latency. UDP nodes skip it.
     def _probe(item):
+        # Real OpenVPN hard-reset handshake probe (TCP): a live server
+        # answers with its own hard-reset/ack packet. Port-open-but-dead
+        # nodes (stale volunteers) never answer and sink in ranking.
         try:
             o = parse_ovpn(item[3]["OpenVPN_ConfigData_Base64"])
             if o["proto"] != "tcp":
                 return None
+            import struct as _st
+            pkt = bytes([7 << 3]) + os.urandom(8) + bytes([0]) + _st.pack(">I", 0)
             t0 = time.monotonic()
-            with socket.create_connection((o["server"], o["port"]), timeout=3):
-                return (time.monotonic() - t0) * 1000
+            with socket.create_connection((o["server"], o["port"]), timeout=4) as s:
+                s.sendall(_st.pack(">H", len(pkt)) + pkt)
+                s.settimeout(4)
+                data = s.recv(64)
+            if len(data) >= 3 and (data[2] >> 3) in (5, 8, 9):
+                ms = (time.monotonic() - t0) * 1000
+                if o["port"] == 443:
+                    ms *= 0.7  # 443 survives restrictive networks better
+                return ms
+            return -1
         except Exception:
             return -1
     with ThreadPoolExecutor(max_workers=20) as ex:
@@ -419,8 +432,9 @@ def build_country_pool(raw, country, top_n, min_main, tcp_only):
     # Main pool: clean first, then proxy-only, then unknown -- each tier by
     # speed/load/latency quality. Unreachable TCP nodes go last in their tier.
     # Hosting-flagged nodes are spares, only topping the pool up to MIN_MAIN.
-    ordered = sorted(rows, key=lambda x: (_tier(x), 1 if lat.get(id(x)) == -1 else 0,
-                                          -_quality(x)))
+    _tier_pen = {0: 1.0, 1: 0.75, 2: 0.6, 3: 0.0}
+    ordered = sorted(rows, key=lambda x: (1 if lat.get(id(x)) == -1 else 0,
+                                          -_quality(x) * _tier_pen[_tier(x)]))
     main_pool = [x for x in ordered if _tier(x) < 3][:top_n]
     spares = []
     if len(main_pool) < min_main:
@@ -591,7 +605,7 @@ def main():
     url: "http://www.gstatic.com/generate_204"
     expected-status: 204
     interval: 600
-    tolerance: 80
+    tolerance: 30
     timeout: 15000
     lazy: true
     proxies:

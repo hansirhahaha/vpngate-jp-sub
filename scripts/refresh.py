@@ -84,7 +84,7 @@ def main():
         subprocess.run(
             [sys.executable,
              os.path.join(ROOT, "scripts", "build_clash.py"),
-             "--country", "JP", "--top-n", "15",
+             "--country", "JP", "--top-n", "15", "--tcp-only",
              "--csv", tmp_csv, "--out", tmp_out],
             check=True, env=env)
         with open(tmp_out, encoding="utf-8") as f:
