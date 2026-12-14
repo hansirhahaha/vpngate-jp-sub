@@ -649,6 +649,10 @@ dns:
   nameserver:
     - https://8.8.8.8/dns-query#自动切换
     - https://1.1.1.1/dns-query#自动切换
+  nameserver-policy:
+    "www.gstatic.com":
+      - 223.5.5.5
+      - 8.8.8.8
   proxy-server-nameserver:
     - 223.5.5.5
     - 8.8.8.8
