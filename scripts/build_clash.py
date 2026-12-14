@@ -653,7 +653,7 @@ def main():
     yaml = """mixed-port: 7890
 allow-lan: false
 mode: rule
-log-level: info
+log-level: debug
 ipv6: false
 dns:
   enable: true
