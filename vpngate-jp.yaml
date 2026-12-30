@@ -22,10 +22,10 @@ dns:
     - 223.5.5.5
 
 proxies:
-  - name: "JP-01-vpn517690502-d799"
+  - name: "JP-01-vpn546302090-5e0c"
     type: openvpn
-    server: 118.156.174.68
-    port: 1461
+    server: 42.124.26.69
+    port: 1376
     proto: tcp
     udp: false
     handshake-timeout: 30
@@ -114,10 +114,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-02-vpn727714043-a1d1"
+  - name: "JP-02-vpn532142349-c4ca"
     type: openvpn
-    server: 126.36.92.138
-    port: 1312
+    server: 126.214.255.206
+    port: 1394
     proto: tcp
     udp: false
     handshake-timeout: 30
@@ -206,10 +206,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-03-vpn604676767-8be3"
+  - name: "JP-03-vpn564859390-4176"
     type: openvpn
-    server: 180.53.88.29
-    port: 1463
+    server: 118.240.172.98
+    port: 1472
     proto: tcp
     udp: false
     handshake-timeout: 30
@@ -298,10 +298,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-04-vpn259839631-303d"
+  - name: "JP-04-vpn778227834-dc7a"
     type: openvpn
-    server: 147.192.116.48
-    port: 1624
+    server: 221.45.99.215
+    port: 1969
     proto: tcp
     udp: false
     handshake-timeout: 30
@@ -390,10 +390,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-05-vpn622973635-c57d"
+  - name: "JP-05-vpn551216849-5f4d"
     type: openvpn
-    server: 122.145.54.158
-    port: 1922
+    server: 59.138.8.190
+    port: 1745
     proto: tcp
     udp: false
     handshake-timeout: 30
@@ -482,10 +482,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-06-vpn965634273-2aaf"
+  - name: "JP-06-vpn819073110-b635"
     type: openvpn
-    server: 60.119.28.180
-    port: 1702
+    server: 175.129.177.154
+    port: 1460
     proto: tcp
     udp: false
     handshake-timeout: 30
@@ -574,10 +574,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-07-vpn290308527-0669"
+  - name: "JP-07-vpn967296710-6954"
     type: openvpn
-    server: 203.165.122.239
-    port: 1857
+    server: 221.119.75.211
+    port: 1359
     proto: tcp
     udp: false
     handshake-timeout: 30
@@ -666,10 +666,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-08-vpn221534934-ab8a"
+  - name: "JP-08-vpn468833361-00d9"
     type: openvpn
-    server: 126.60.194.31
-    port: 1251
+    server: 60.108.251.162
+    port: 1259
     proto: tcp
     udp: false
     handshake-timeout: 30
@@ -758,10 +758,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-09-vpn827763319-de66"
+  - name: "JP-09-vpn841038279-76a4"
     type: openvpn
-    server: 60.96.38.196
-    port: 1761
+    server: 126.214.203.87
+    port: 1287
     proto: tcp
     udp: false
     handshake-timeout: 30
@@ -850,10 +850,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-10-vpn450929320-7956"
+  - name: "JP-10-vpn880254105-8e08"
     type: openvpn
-    server: 27.139.103.136
-    port: 1940
+    server: 60.101.51.212
+    port: 1801
     proto: tcp
     udp: false
     handshake-timeout: 30
@@ -942,10 +942,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-11-kanratown-47e5"
+  - name: "JP-11-vpn342148860-301a"
     type: openvpn
-    server: 59.133.158.94
-    port: 992
+    server: 153.232.233.19
+    port: 1791
     proto: tcp
     udp: false
     handshake-timeout: 30
@@ -1034,10 +1034,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-12-vpn739981111-1327"
+  - name: "JP-12-vpn470732927-0fad"
     type: openvpn
-    server: 101.111.51.86
-    port: 1811
+    server: 126.4.215.52
+    port: 1742
     proto: tcp
     udp: false
     handshake-timeout: 30
@@ -1126,10 +1126,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-13-vpn215888696-cc50"
+  - name: "JP-13-vpn673622597-5834"
     type: openvpn
-    server: 153.204.142.154
-    port: 1342
+    server: 60.121.223.189
+    port: 1592
     proto: tcp
     udp: false
     handshake-timeout: 30
@@ -1218,10 +1218,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-14-vpn380062287-1ed7"
+  - name: "JP-14-vpn928190785-260f"
     type: openvpn
-    server: 60.74.53.165
-    port: 1506
+    server: 133.218.38.202
+    port: 1284
     proto: tcp
     udp: false
     handshake-timeout: 30
@@ -1310,10 +1310,10 @@ proxies:
       wmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA
       M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
       -----END RSA PRIVATE KEY-----
-  - name: "JP-15-vpn460276134-bc99"
+  - name: "JP-15-vpn953960224-48fa"
     type: openvpn
-    server: 14.101.82.147
-    port: 1234
+    server: 106.173.94.75
+    port: 1223
     proto: tcp
     udp: false
     handshake-timeout: 30
@@ -1413,40 +1413,40 @@ proxy-groups:
     timeout: 30000
     lazy: true
     proxies:
-      - "JP-01-vpn517690502-d799"
-      - "JP-02-vpn727714043-a1d1"
-      - "JP-03-vpn604676767-8be3"
-      - "JP-04-vpn259839631-303d"
-      - "JP-05-vpn622973635-c57d"
-      - "JP-06-vpn965634273-2aaf"
-      - "JP-07-vpn290308527-0669"
-      - "JP-08-vpn221534934-ab8a"
-      - "JP-09-vpn827763319-de66"
-      - "JP-10-vpn450929320-7956"
-      - "JP-11-kanratown-47e5"
-      - "JP-12-vpn739981111-1327"
-      - "JP-13-vpn215888696-cc50"
-      - "JP-14-vpn380062287-1ed7"
-      - "JP-15-vpn460276134-bc99"
+      - "JP-01-vpn546302090-5e0c"
+      - "JP-02-vpn532142349-c4ca"
+      - "JP-03-vpn564859390-4176"
+      - "JP-04-vpn778227834-dc7a"
+      - "JP-05-vpn551216849-5f4d"
+      - "JP-06-vpn819073110-b635"
+      - "JP-07-vpn967296710-6954"
+      - "JP-08-vpn468833361-00d9"
+      - "JP-09-vpn841038279-76a4"
+      - "JP-10-vpn880254105-8e08"
+      - "JP-11-vpn342148860-301a"
+      - "JP-12-vpn470732927-0fad"
+      - "JP-13-vpn673622597-5834"
+      - "JP-14-vpn928190785-260f"
+      - "JP-15-vpn953960224-48fa"
   - name: "节点选择"
     type: select
     proxies:
       - "自动切换"
-      - "JP-01-vpn517690502-d799"
-      - "JP-02-vpn727714043-a1d1"
-      - "JP-03-vpn604676767-8be3"
-      - "JP-04-vpn259839631-303d"
-      - "JP-05-vpn622973635-c57d"
-      - "JP-06-vpn965634273-2aaf"
-      - "JP-07-vpn290308527-0669"
-      - "JP-08-vpn221534934-ab8a"
-      - "JP-09-vpn827763319-de66"
-      - "JP-10-vpn450929320-7956"
-      - "JP-11-kanratown-47e5"
-      - "JP-12-vpn739981111-1327"
-      - "JP-13-vpn215888696-cc50"
-      - "JP-14-vpn380062287-1ed7"
-      - "JP-15-vpn460276134-bc99"
+      - "JP-01-vpn546302090-5e0c"
+      - "JP-02-vpn532142349-c4ca"
+      - "JP-03-vpn564859390-4176"
+      - "JP-04-vpn778227834-dc7a"
+      - "JP-05-vpn551216849-5f4d"
+      - "JP-06-vpn819073110-b635"
+      - "JP-07-vpn967296710-6954"
+      - "JP-08-vpn468833361-00d9"
+      - "JP-09-vpn841038279-76a4"
+      - "JP-10-vpn880254105-8e08"
+      - "JP-11-vpn342148860-301a"
+      - "JP-12-vpn470732927-0fad"
+      - "JP-13-vpn673622597-5834"
+      - "JP-14-vpn928190785-260f"
+      - "JP-15-vpn953960224-48fa"
 
 rules:
   - MATCH,节点选择
